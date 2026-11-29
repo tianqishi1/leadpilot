@@ -21,6 +21,12 @@ AI 营销获客系统 P0：双引擎（采集+背调）/门禁/证据/评测/控
 | L1 | 连接器/引擎/门禁逻辑 | 全绿+chaos | 异步审证据 |
 | L2 | 对外发送行为、抓取边界、**本文件** | — | 必须人审 |
 
+## 2.5 Ask-first（先问人，再动手）
+
+以下变更无论层级，必须先问人并获同意再动手：新增依赖（运行时/开发）；DB schema/迁移；
+CI/发布配置；评测基线/阈值/judge 校准种子；新增外部写操作；放宽硬约束或修改本文件。
+L2 变更还必须先填 `docs/specs/TEMPLATE.md`（一页纸规格，人写意图与验收，批准后才动代码）。
+
 ## 3. 变更流程（每次迭代必须走）
 
 1. 读本文件。2. 检索 docs/decisions/ 相关 ADR + tests 失败案例。
@@ -31,6 +37,8 @@ AI 营销获客系统 P0：双引擎（采集+背调）/门禁/证据/评测/控
 
 - `docs/decisions/`：架构决策；`docs/tech-implementation-detailed-v0.1.md`：实现依据（检索）。
 - `tests/`（chaos/connectors/gates）：可执行边界。
+- `docs/specs/`：一页纸需求规格（L2 强制；人写意图+验收，agent 写实现+回归）。
+- `docs/badcases/`：人工纠正 → 候选评测用例回流（模板见 docs/badcases/TEMPLATE.md）。
 
 ## 5. 坑（已知误导点）
 
