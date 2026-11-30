@@ -45,6 +45,8 @@ L2 变更还必须先填 `docs/specs/TEMPLATE.md`（一页纸规格，人写意�
 - 模块化单体 + worker 两进程是故意决策；不要拆微服务。
 - 连接器 v1 选择器待校准：mock 全绿不代表 live 可用，报告必须标注 mode。
 - pyproject 已配 pythonpath=src；测试不要手动 sys.path hack。
+- 默认端口 8000 与 afterpilot 相同：两项目同跑时用 API_PORT 错开；残留旧服务会让对方误连
+  （afterpilot dev.py 已加身份校验；本仓库起服务前确认端口空闲）。
 
 ## 6. 验证命令
 
